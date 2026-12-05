@@ -1,0 +1,6 @@
+<div class="card email">
+  <div class="muted">{{ d.match.engineer.github_username }} → {{ d.match.role.company.name }} · {{ d.match.role.title }} · {{ d.created_at.strftime('%b %d, %H:%M') }}</div>
+  <b>{{ d.subject }}</b>
+  <pre style="border:0;background:none;padding:6px 0 0;margin:0;font-family:inherit">{{ d.body }}</pre>
+  <div class="muted">{{ d.body.split()|length }} words</div>
+</div>

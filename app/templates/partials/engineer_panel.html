@@ -1,0 +1,47 @@
+{% set c = e.profile_card or {} %}
+<div id="panel-inner" {% if e.status == 'pending' or matching %}hx-get="/ui/engineers/{{ e.id }}/panel{% if matching %}?since={{ since }}{% endif %}" hx-trigger="every 1s" hx-swap="outerHTML" hx-target="this"{% endif %}>
+<div class="row" style="justify-content:space-between">
+  <div>
+    <h1>{{ e.github_username }} <span class="pill {{ e.status }}">{{ e.status }}</span></h1>
+    <p class="sub" style="margin:0">
+      <a href="https://github.com/{{ e.github_username }}" target="_blank" rel="noopener">github.com/{{ e.github_username }}</a>
+      {% if e.linkedin_url %} · <a href="{{ e.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+      {% if e.raw_github %} · source: {{ e.raw_github.source }}{% endif %}
+    </p>
+  </div>
+  {% if e.status == 'enriched' %}
+  <button hx-post="/ui/engineers/{{ e.id }}/match" hx-target="#panel-inner" hx-swap="outerHTML" {% if matching %}disabled{% endif %}>
+    {% if matching %}<span class="spin on"></span> Matching…{% elif matches %}Re-run match{% else %}Find top 3 roles{% endif %}
+  </button>
+  {% endif %}
+</div>
+
+{% if e.status == 'pending' %}
+  <div class="card" style="margin-top:16px"><span class="spin on"></span> Worker is pulling GitHub repos, building the profile card and embedding it…</div>
+{% elif e.status == 'failed' %}
+  <div class="err" style="margin-top:16px">Enrichment failed: {{ e.error }}</div>
+{% else %}
+<div class="grid g2" style="margin-top:16px">
+  <div class="card">
+    <h2 style="margin-top:0">Profile card</h2>
+    <p>{{ c.summary }}</p>
+    <div class="muted">Seniority estimate</div><p style="margin-top:2px"><b>{{ c.seniority_estimate }}</b>{% if c.location %} · {{ c.location }}{% endif %}</p>
+    <div class="muted">Skills</div><div>{% for s in c.skills or [] %}<span class="tag">{{ s }}</span>{% endfor %}</div>
+    {% if c.domains %}<div class="muted" style="margin-top:8px">Domains</div><div>{% for s in c.domains %}<span class="tag">{{ s }}</span>{% endfor %}</div>{% endif %}
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Notable repos</h2>
+    {% for r in c.notable_repos or [] %}
+      <div style="margin-bottom:10px"><b>{{ r.name }}</b> <span class="muted">★ {{ r.stars }}</span><div class="muted">{{ r.why }}</div></div>
+    {% else %}<div class="muted">No public repos.</div>{% endfor %}
+  </div>
+</div>
+
+<h2>Proposed intros {% if trace %}<span class="muted">· retrieved {{ trace.retrieved }} by vector, filtered {{ trace.filtered|length }}, judged {{ trace.judged }}, kept {{ trace.kept|length }} in {{ trace.total_ms }} ms{% if trace.cost_usd %}, ${{ '%.4f'|format(trace.cost_usd) }}{% endif %}</span>{% endif %}</h2>
+{% for m in matches %}
+  {% include "partials/match_card.html" %}
+{% else %}
+  <div class="card muted">{% if matching %}<span class="spin on"></span> Retrieving with pgvector, filtering conflicts, judging with the rubric…{% else %}No matches yet. Click "Find top 3 roles".{% endif %}</div>
+{% endfor %}
+{% endif %}
+</div>

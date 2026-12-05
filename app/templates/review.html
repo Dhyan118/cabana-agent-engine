@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Review queue</h1>
+<p class="sub">Nothing goes out without a yes. Approve drafts a warm intro; reject asks for a reason. Both become eval labels.</p>
+{% for m in proposed %}
+  {% set show_engineer = True %}
+  {% include "partials/match_card.html" %}
+{% else %}
+  <div class="card muted">Queue is empty. Submit an engineer and run a match.</div>
+{% endfor %}
+{% if decided %}
+<h2>Recent decisions</h2>
+{% for m in decided %}
+  {% set show_engineer = True %}
+  {% include "partials/match_card.html" %}
+{% endfor %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Cabana Agent Engine{% endblock %}</title>
+  <script src="/static/htmx.min.js"></script>
+  <style>
+    :root { --bg:#f6f5f1; --card:#fff; --ink:#1c1c1a; --muted:#6b6a64; --line:#e4e2da; --accent:#1f4d3a;
+            --accent-soft:#e6efe9; --warn:#9a5b13; --warn-soft:#fbf0e1; --bad:#9b2c2c; --bad-soft:#fbeaea; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:14px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+    header { background:var(--ink); color:#fff; }
+    .bar { max-width:1120px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; gap:28px; }
+    .brand { font-weight:700; letter-spacing:.2px; }
+    .brand span { color:#9fc7b2; font-weight:500; }
+    nav a { color:#cfcdc4; text-decoration:none; margin-right:18px; }
+    nav a.on, nav a:hover { color:#fff; }
+    .mode { margin-left:auto; font-size:12px; color:#9fc7b2; }
+    .user { display:flex; align-items:center; gap:14px; }
+    .user a { color:#cfcdc4; text-decoration:none; } .user a:hover { color:#fff; }
+    .user form { margin:0; }
+    button.link { background:none; border:1px solid #4a4a45; color:#e6e4dc; padding:4px 10px; font-size:12px; font-weight:500; border-radius:6px; }
+    button.link:hover { border-color:#9fc7b2; color:#fff; }
+    main { max-width:1120px; margin:0 auto; padding:28px 24px 60px; }
+    a { color:var(--accent); }
+    h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:24px 0 10px; }
+    .sub { color:var(--muted); margin:0 0 20px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:14px; }
+    .grid { display:grid; gap:14px; } .g2 { grid-template-columns:1fr 1fr; } .g3 { grid-template-columns:repeat(3,1fr); } .g6 { grid-template-columns:repeat(6,1fr); }
+    @media (max-width:860px){ .g2,.g3,.g6 { grid-template-columns:1fr 1fr; } }
+    .stat b { display:block; font-size:24px; } .stat span { color:var(--muted); font-size:12px; }
+    label { display:block; font-size:12px; color:var(--muted); margin:8px 0 4px; }
+    input, textarea, select { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:7px; font:inherit; background:#fff; }
+    textarea { min-height:150px; }
+    button, .btn { display:inline-block; padding:8px 14px; border-radius:7px; border:1px solid var(--accent); background:var(--accent); color:#fff;
+                   font:inherit; font-weight:600; cursor:pointer; text-decoration:none; }
+    button.ghost { background:#fff; color:var(--ink); border-color:var(--line); }
+    button.danger { background:#fff; color:var(--bad); border-color:#e8c4c4; }
+    table { width:100%; border-collapse:collapse; } th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { font-size:12px; color:var(--muted); font-weight:600; }
+    .pill { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; background:#eee; color:#444; }
+    .pill.parsed,.pill.enriched,.pill.approved { background:var(--accent-soft); color:var(--accent); }
+    .pill.pending,.pill.proposed { background:var(--warn-soft); color:var(--warn); }
+    .pill.failed,.pill.rejected { background:var(--bad-soft); color:var(--bad); }
+    .tag { display:inline-block; padding:1px 7px; margin:2px 3px 2px 0; border:1px solid var(--line); border-radius:5px; font-size:12px; background:#fafaf7; }
+    .score { font-size:26px; font-weight:700; min-width:64px; text-align:center; border-radius:8px; padding:6px 8px; }
+    .score.hi { background:var(--accent-soft); color:var(--accent); } .score.mid { background:var(--warn-soft); color:var(--warn); } .score.lo { background:var(--bad-soft); color:var(--bad); }
+    .match { display:flex; gap:16px; align-items:flex-start; }
+    .match .body { flex:1; }
+    .reasons { margin:6px 0; padding-left:18px; } .flags { color:var(--bad); font-size:12px; }
+    .muted { color:var(--muted); font-size:12px; }
+    .err { background:var(--bad-soft); color:var(--bad); padding:8px 12px; border-radius:7px; margin-bottom:12px; }
+    pre { white-space:pre-wrap; background:#fafaf7; border:1px solid var(--line); border-radius:8px; padding:12px; font-size:13px; }
+    .log { font:12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; max-height:360px; overflow:auto; }
+    .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .htmx-request .spin, .spin.on { display:inline-block; }
+    .spin { display:none; width:12px; height:12px; border:2px solid #cfd8d3; border-top-color:var(--accent); border-radius:50%; animation:r 0.8s linear infinite; vertical-align:-2px; }
+    @keyframes r { to { transform:rotate(360deg); } }
+    .email { background:#fff; border-left:3px solid var(--accent); }
+    table.report { margin: 6px 0 14px; } table.report td:last-child { font-weight:600; white-space:nowrap; }
+    ul.report { padding-left:18px; margin:6px 0; } ul.report li { margin:3px 0; font-size:13px; }
+  </style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand">Cabana <span>Agent Engine</span></div>
+  <nav>
+    <a href="/" class="{{ 'on' if nav == 'home' }}">Dashboard</a>
+    <a href="/ui/roles" class="{{ 'on' if nav == 'roles' }}">Roles</a>
+    <a href="/ui/engineers" class="{{ 'on' if nav == 'engineers' }}">Engineers</a>
+    <a href="/review" class="{{ 'on' if nav == 'review' }}">Review queue</a>
+    <a href="/ui/drafts" class="{{ 'on' if nav == 'drafts' }}">Intro drafts</a>
+    <a href="/ui/evals" class="{{ 'on' if nav == 'evals' }}">Evals</a>
+    <a href="/docs">API</a>
+  </nav>
+  <div class="mode user">
+    {% if request.state.user %}<a href="/account" title="Account">{{ request.state.user.email }}</a>{% endif %}
+    <form method="post" action="/logout"><button class="link">Sign out</button></form>
+  </div>
+</div></header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

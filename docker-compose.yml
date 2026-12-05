@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: cabana
+    ports: ["${PG_PORT:-5432}:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    ports: ["${REDIS_PORT:-6379}:6379"]
+
+  api:
+    build: .
+    env_file: .env
+    ports: ["${API_PORT:-8000}:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+    volumes: ["./evals:/app/evals"]
+
+  worker:
+    build: .
+    env_file: .env
+    command: ["sh", "-c", "sleep 3 && rq worker -u $${REDIS_URL} --with-scheduler default"]
+    depends_on: [api]
+    deploy: { replicas: 2 }
+    volumes: ["./evals:/app/evals"]
+
+volumes:
+  pgdata:

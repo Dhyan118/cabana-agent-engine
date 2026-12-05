@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Startup roles</h1>
+<p class="sub">Paste a job description or upload a PDF spec. A worker extracts structured requirements and embeds them.</p>
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+<div class="grid g2">
+  <form class="card" method="post" action="/ui/roles">
+    <h2 style="margin-top:0">Paste a JD</h2>
+    <div class="grid g2">
+      <div><label>Company</label><input name="company" required></div>
+      <div><label>Stage</label><select name="stage"><option></option><option>Seed</option><option>Series A</option><option>Series B</option><option>Series C</option><option>Series D</option></select></div>
+    </div>
+    <label>Role title</label><input name="title" required>
+    <label>Job description</label><textarea name="jd" required></textarea>
+    <div style="margin-top:12px"><button>Add role</button></div>
+  </form>
+  <form class="card" method="post" action="/ui/roles/upload" enctype="multipart/form-data">
+    <h2 style="margin-top:0">Upload a PDF spec</h2>
+    <div class="grid g2">
+      <div><label>Company</label><input name="company" required></div>
+      <div><label>Stage</label><select name="stage"><option></option><option>Seed</option><option>Series A</option><option>Series B</option><option>Series C</option><option>Series D</option></select></div>
+    </div>
+    <label>Role title</label><input name="title" required>
+    <label>PDF (max 5 MB)</label><input type="file" name="file" accept="application/pdf" required>
+    <div style="margin-top:12px"><button>Upload and parse</button></div>
+  </form>
+</div>
+<div class="card" hx-get="/ui/roles/table" hx-trigger="every 3s" hx-swap="innerHTML">
+  {% include "partials/roles_table.html" %}
+</div>
+{% endblock %}

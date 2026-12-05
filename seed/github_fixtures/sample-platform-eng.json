@@ -1,0 +1,78 @@
+{
+  "login": "sample-platform-eng",
+  "name": "Sample Platform Engineer",
+  "bio": "Backend and platform engineer. Python, Postgres, queues, LLM infra.",
+  "location": "San Francisco, CA",
+  "company": null,
+  "followers": 64,
+  "public_repos": 18,
+  "created_at": "2018-03-02T00:00:00Z",
+  "repos": [
+    {
+      "name": "jobrunner",
+      "description": "Redis-backed job queue for Python with retries, idempotency keys and OpenTelemetry tracing",
+      "stars": 240,
+      "topics": [
+        "python",
+        "redis",
+        "queue",
+        "observability"
+      ],
+      "pushed_at": "2026-11-20T00:00:00Z",
+      "languages": {
+        "Python": 82000,
+        "Dockerfile": 900
+      },
+      "readme": "A small job queue built on Redis. Exponential backoff, dead-letter queue, FastAPI admin, Docker Compose setup, GitHub Actions CI."
+    },
+    {
+      "name": "ragkit",
+      "description": "RAG service on FastAPI and Postgres pgvector with an LLM-as-judge eval harness",
+      "stars": 130,
+      "topics": [
+        "rag",
+        "llm",
+        "pgvector",
+        "evals",
+        "fastapi"
+      ],
+      "pushed_at": "2026-10-02T00:00:00Z",
+      "languages": {
+        "Python": 61000
+      },
+      "readme": "Retrieval with pgvector, Claude for answers, evals with recall@k and groundedness."
+    },
+    {
+      "name": "infra-templates",
+      "description": "Terraform and Kubernetes templates for small teams",
+      "stars": 45,
+      "topics": [
+        "terraform",
+        "kubernetes",
+        "aws"
+      ],
+      "pushed_at": "2026-06-11T00:00:00Z",
+      "languages": {
+        "HCL": 30000,
+        "Shell": 4000
+      },
+      "readme": "AWS EKS, RDS Postgres, CI/CD with GitHub Actions."
+    },
+    {
+      "name": "agent-tools",
+      "description": "MCP tool server with typed schemas for LLM agents",
+      "stars": 38,
+      "topics": [
+        "mcp",
+        "agents",
+        "llm"
+      ],
+      "pushed_at": "2026-09-01T00:00:00Z",
+      "languages": {
+        "TypeScript": 21000,
+        "Python": 9000
+      },
+      "readme": "Tool calling for agents, LangGraph examples."
+    }
+  ]
+}

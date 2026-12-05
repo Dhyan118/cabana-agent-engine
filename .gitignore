@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+evals/feedback.jsonl
+dump.rdb
+.ports
+smoke-output.txt
+.env.tmp
+scripts/demo_video/shots/
+scripts/demo_video/frames/
+scripts/demo_video/scenes/
+scripts/demo_video/concat.txt
+docs/demo.mp4

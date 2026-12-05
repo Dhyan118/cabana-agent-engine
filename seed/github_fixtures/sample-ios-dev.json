@@ -1,0 +1,41 @@
+{
+  "login": "sample-ios-dev",
+  "name": "Sample iOS Developer",
+  "bio": "iOS engineer building consumer fintech apps.",
+  "location": "New York, NY",
+  "company": null,
+  "followers": 40,
+  "public_repos": 12,
+  "created_at": "2019-05-10T00:00:00Z",
+  "repos": [
+    {
+      "name": "budget-swift",
+      "description": "Personal finance iOS app in Swift and SwiftUI",
+      "stars": 95,
+      "topics": [
+        "swift",
+        "ios",
+        "fintech"
+      ],
+      "pushed_at": "2026-08-01T00:00:00Z",
+      "languages": {
+        "Swift": 120000
+      },
+      "readme": "Budgets and payments for freelancers. iOS 17, SwiftUI."
+    },
+    {
+      "name": "swift-charts-kit",
+      "description": "Charting components for iOS",
+      "stars": 60,
+      "topics": [
+        "swift",
+        "ios"
+      ],
+      "pushed_at": "2026-05-01T00:00:00Z",
+      "languages": {
+        "Swift": 40000
+      },
+      "readme": "Reusable charts."
+    }
+  ]
+}

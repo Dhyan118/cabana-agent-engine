@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<p class="sub">Engineers in, warm intros out. Every intro waits for a human yes.</p>
+<div class="grid g6">
+  <div class="card stat"><b>{{ counts.roles_parsed }}/{{ counts.roles }}</b><span>roles parsed</span></div>
+  <div class="card stat"><b>{{ counts.engineers }}</b><span>engineers</span></div>
+  <div class="card stat"><b>{{ counts.proposed }}</b><span>awaiting review</span></div>
+  <div class="card stat"><b>{{ counts.approved }}</b><span>approved intros</span></div>
+  <div class="card stat"><b>{{ counts.rejected }}</b><span>rejected</span></div>
+  <div class="card stat"><b><a href="/ui/evals">Evals</a></b><span>match quality</span></div>
+</div>
+<div class="grid g2">
+  <div class="card">
+    <h2 style="margin-top:0">Submit an engineer</h2>
+    <form method="post" action="/ui/engineers">
+      <label>GitHub username</label><input name="github_username" placeholder="e.g. Dhyan118" required>
+      <label>LinkedIn URL (optional, stored only)</label><input name="linkedin_url" placeholder="https://www.linkedin.com/in/...">
+      <div style="margin-top:12px"><button>Enrich and profile</button></div>
+    </form>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Worker activity <span class="muted">(live)</span></h2>
+    <div hx-get="/ui/activity" hx-trigger="load, every 2s" hx-swap="innerHTML"></div>
+  </div>
+</div>
+{% endblock %}

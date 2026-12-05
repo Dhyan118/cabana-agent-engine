@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ e.github_username }} · Cabana Agent Engine{% endblock %}
+{% block content %}
+<p class="muted"><a href="/ui/engineers">Engineers</a> / {{ e.github_username }}</p>
+<div id="panel">{% include "partials/engineer_panel.html" %}</div>
+{% endblock %}

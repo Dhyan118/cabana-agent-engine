@@ -1,0 +1,34 @@
+<div class="card" id="match-{{ m.id }}">
+  <div class="match">
+    <div class="score {{ m.judge_score|score_class }}">{{ m.judge_score }}</div>
+    <div class="body">
+      <div class="row" style="justify-content:space-between">
+        <div><b>{{ m.role.title }}</b> · {{ m.role.company.name }} <span class="muted">{{ m.role.company.stage or '' }}</span>
+          {% if show_engineer %}<div class="muted">for <a href="/ui/engineers/{{ m.engineer.id }}">{{ m.engineer.github_username }}</a></div>{% endif %}</div>
+        <span class="pill {{ m.status }}">{{ m.status }}</span>
+      </div>
+      <ol class="reasons">{% for line in m.reasons.split('\n') %}<li>{{ line }}</li>{% endfor %}</ol>
+      {% if m.red_flags %}<div class="flags">Red flags: {{ m.red_flags|join('; ') }}</div>{% endif %}
+      <div class="muted">vector {{ '%.2f'|format(m.vector_score) }} · judge {{ m.judge_model }}{% if m.latency_ms is not none %} · {{ m.latency_ms }} ms{% endif %}{% if m.cost_usd %} · ${{ '%.4f'|format(m.cost_usd) }}{% endif %}</div>
+
+      {% if m.status == 'proposed' %}
+        {% if reject_error %}<div class="err" style="margin-top:8px">{{ reject_error }}</div>{% endif %}
+        <div class="row" style="margin-top:10px">
+          <button hx-post="/matches/{{ m.id }}/approve" hx-target="#match-{{ m.id }}" hx-swap="outerHTML">Approve and draft intro <span class="spin"></span></button>
+          <form class="row" hx-post="/matches/{{ m.id }}/reject" hx-target="#match-{{ m.id }}" hx-swap="outerHTML" style="flex:1">
+            <input name="reason" placeholder="Reject reason (required)" style="flex:1;min-width:180px">
+            <button class="danger">Reject</button>
+          </form>
+        </div>
+      {% elif m.status == 'approved' and m.draft %}
+        <div class="card email" style="margin:10px 0 0">
+          <div class="muted">Intro draft · not sent</div>
+          <b>{{ m.draft.subject }}</b>
+          <pre style="border:0;background:none;padding:6px 0 0;margin:0;font-family:inherit">{{ m.draft.body }}</pre>
+        </div>
+      {% elif m.status == 'rejected' %}
+        <div class="muted" style="margin-top:6px">Rejected: "{{ m.reject_reason }}" · saved as an eval label</div>
+      {% endif %}
+    </div>
+  </div>
+</div>

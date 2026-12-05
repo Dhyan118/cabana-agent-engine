@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Evals</h1>
+<p class="sub">Match quality against a labelled golden set. Every review decision adds a label to <code>evals/feedback.jsonl</code> ({{ feedback }} so far).</p>
+<div class="card">
+{% if report %}{{ report|report_html }}
+<details style="margin-top:12px"><summary class="muted">Raw report.md</summary><pre>{{ report }}</pre></details>{% else %}<div class="muted">No report yet. Run <code>python evals/run_evals.py</code>.</div>{% endif %}
+</div>
+{% endblock %}

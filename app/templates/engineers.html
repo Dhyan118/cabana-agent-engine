@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Engineers</h1>
+<p class="sub">Engineers share a GitHub username, no resume. LinkedIn URLs are stored, never scraped.</p>
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+<form class="card row" method="post" action="/ui/engineers">
+  <div style="flex:1;min-width:200px"><label>GitHub username</label><input name="github_username" required></div>
+  <div style="flex:2;min-width:260px"><label>LinkedIn URL (optional)</label><input name="linkedin_url"></div>
+  <div style="align-self:flex-end"><button>Submit</button></div>
+</form>
+<div class="card">
+<table>
+  <tr><th>#</th><th>GitHub</th><th>Seniority</th><th>Top skills</th><th>Status</th><th></th></tr>
+  {% for e in engineers %}
+  {% set c = e.profile_card or {} %}
+  <tr>
+    <td class="muted">{{ e.id }}</td>
+    <td><b>{{ e.github_username }}</b></td>
+    <td>{{ c.seniority_estimate or '' }}</td>
+    <td>{% for s in (c.skills or [])[:6] %}<span class="tag">{{ s }}</span>{% endfor %}</td>
+    <td><span class="pill {{ e.status }}">{{ e.status }}</span></td>
+    <td><a href="/ui/engineers/{{ e.id }}">Open</a></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="muted">No engineers yet.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

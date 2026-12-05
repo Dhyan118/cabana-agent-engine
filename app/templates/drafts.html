@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Intro drafts</h1>
+<p class="sub">Drafted on approval. Nothing is sent from here.</p>
+{% for d in drafts %}
+  {% include "partials/draft.html" %}
+{% else %}
+  <div class="card muted">No drafts yet. Approve a match in the review queue.</div>
+{% endfor %}
+{% endblock %}

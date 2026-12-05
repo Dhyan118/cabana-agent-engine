@@ -1,0 +1,17 @@
+<table>
+  <tr><th>#</th><th>Company</th><th>Role</th><th>Level</th><th>Stack</th><th>Location</th><th>Status</th></tr>
+  {% for r in roles %}
+  {% set q = r.requirements or {} %}
+  <tr>
+    <td class="muted">{{ r.id }}</td>
+    <td><b>{{ r.company.name }}</b><div class="muted">{{ r.company.stage or '' }}</div></td>
+    <td>{{ r.title }}{% if q.comp %}<div class="muted">{{ q.comp }}</div>{% endif %}</td>
+    <td>{{ q.level or '' }}</td>
+    <td>{% for s in (q.stack or [])[:6] %}<span class="tag">{{ s }}</span>{% endfor %}</td>
+    <td>{{ q.location or '' }}{% if q.remote %} <span class="muted">{{ q.remote }}</span>{% endif %}</td>
+    <td><span class="pill {{ r.status }}">{{ r.status }}</span>{% if r.error %}<div class="flags">{{ r.error }}</div>{% endif %}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="muted">No roles yet.</td></tr>
+  {% endfor %}
+</table>

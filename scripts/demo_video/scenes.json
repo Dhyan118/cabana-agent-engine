@@ -1,0 +1,177 @@
+[
+ {
+  "id": "01_title",
+  "kind": "card",
+  "dur": 5,
+  "kicker": "Prototype \u00b7 Founding Engineer, Platform",
+  "title": "Cabana Agent Engine",
+  "sub": "Engineers in, warm intros out. AI proposes the matches, with reasons. Every intro waits for a human yes.",
+  "foot": "Dhyan Patel \u00b7 github.com/Dhyan118"
+ },
+ {
+  "id": "02_arch",
+  "num": "01",
+  "dur": 8,
+  "stills": [
+   "arch.png"
+  ],
+  "contain": true,
+  "caption": "<b>FastAPI</b> \u2192 <b>Redis</b> workers \u2192 <b>Postgres + pgvector</b> \u2192 matcher \u2192 Cam's review gate \u2192 evals"
+ },
+ {
+  "id": "03_login",
+  "num": "02",
+  "dur": 6,
+  "stills": [
+   "s01_login.jpg",
+   "s02_login_filled.jpg"
+  ],
+  "caption": "Invite-only workspace: email + password, signed sessions, throttled sign-in"
+ },
+ {
+  "id": "04_dash",
+  "num": "03",
+  "dur": 5,
+  "stills": [
+   "s03_dashboard.jpg"
+  ],
+  "caption": "Dashboard with <b>live worker activity</b> streaming from the job queue"
+ },
+ {
+  "id": "05_roles",
+  "num": "04",
+  "dur": 7,
+  "stills": [
+   "s04_roles.jpg",
+   "s04b_roles_table.jpg"
+  ],
+  "caption": "Paste a JD or upload a PDF. A worker extracts <b>level, stack, location and comp</b>"
+ },
+ {
+  "id": "06_submit",
+  "num": "05",
+  "dur": 5,
+  "stills": [
+   "s05_engineer_submit.jpg"
+  ],
+  "caption": "An engineer shares a <b>GitHub username</b>. No resume. LinkedIn is stored, never scraped"
+ },
+ {
+  "id": "07_profile",
+  "num": "06",
+  "dur": 7,
+  "stills": [
+   "s06_engineer_pending.jpg",
+   "s07_profile.jpg"
+  ],
+  "caption": "A background worker reads their repos and builds an <b>evidence-based profile card</b>"
+ },
+ {
+  "id": "08_match",
+  "num": "07",
+  "dur": 7,
+  "stills": [
+   "s08_matching.jpg",
+   "s09_matches.jpg"
+  ],
+  "caption": "pgvector retrieves 20 roles \u2192 conflicts filtered \u2192 <b>LLM judge</b> scores against a fixed rubric"
+ },
+ {
+  "id": "09_reasons",
+  "num": "08",
+  "dur": 6,
+  "stills": [
+   "s09_matches.jpg",
+   {
+    "src": "s09_matches.jpg",
+    "zoom": 1.35,
+    "origin": "46% 100%"
+   }
+  ],
+  "caption": "Top 3, each with a <b>0\u2013100 score</b>, why it fits, and what to check on the call"
+ },
+ {
+  "id": "10_review",
+  "num": "09",
+  "dur": 6,
+  "stills": [
+   "s10_review.jpg"
+  ],
+  "caption": "<b>Nothing goes out without Cam's yes.</b> Every proposal waits in the review queue"
+ },
+ {
+  "id": "11_approve",
+  "num": "10",
+  "dur": 8,
+  "stills": [
+   "s11_approved.jpg",
+   {
+    "src": "s11_approved.jpg",
+    "zoom": 1.35,
+    "origin": "46% 85%"
+   }
+  ],
+  "caption": "Approve \u2192 a short intro citing <b>2 relevant repos</b>. Drafted, never sent"
+ },
+ {
+  "id": "12_reject",
+  "num": "11",
+  "dur": 8,
+  "stills": [
+   "s12_reject_needs_reason.jpg",
+   "s12b_reason_typed.jpg",
+   "s13_rejected.jpg"
+  ],
+  "caption": "Reject needs a reason, and <b>every decision becomes an eval label</b>"
+ },
+ {
+  "id": "13_drafts",
+  "num": "12",
+  "dur": 5,
+  "stills": [
+   "s14_drafts.jpg"
+  ],
+  "caption": "All intro drafts in one place, ready for Cam to send"
+ },
+ {
+  "id": "14_evals",
+  "num": "13",
+  "dur": 7,
+  "stills": [
+   "s15_evals.jpg"
+  ],
+  "caption": "Evals: <b>precision@3, judge agreement, latency and cost</b> per match on a labelled set"
+ },
+ {
+  "id": "15_api",
+  "num": "14",
+  "dur": 5,
+  "stills": [
+   "s17_docs.jpg"
+  ],
+  "caption": "Typed JSON API with OpenAPI docs for every step"
+ },
+ {
+  "id": "16_quality",
+  "kind": "card",
+  "dur": 7,
+  "kicker": "Built like production",
+  "title": "Tested end to end",
+  "list": [
+   "37 automated tests",
+   "End-to-end smoke test",
+   "CI on GitHub Actions",
+   "Retries, backoff, audit log",
+   "OpenAI, Claude or offline judge",
+   "One-command Docker start"
+  ]
+ },
+ {
+  "id": "17_end",
+  "kind": "card",
+  "dur": 6,
+  "kicker": "Thanks for watching",
+  "title": "Dhyan Patel",
+  "sub": "AI Engineer \u00b7 San Francisco<br>github.com/Dhyan118/cabana-agent-engine"
+ }
+]

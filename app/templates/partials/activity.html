@@ -1,0 +1,13 @@
+<div class="log">
+{% for r in rows %}
+  <div><span class="muted">{{ r.at.strftime('%H:%M:%S') }}</span> <b>{{ r.actor }}</b> {{ r.action }} {{ r.entity }}#{{ r.entity_id }}
+  {% if r.action == 'matched' %}<span class="muted">· retrieved {{ r.payload.retrieved }}, filtered {{ r.payload.filtered|length }}, judged {{ r.payload.judged }}, kept {{ r.payload.kept|length }} in {{ r.payload.total_ms }} ms</span>
+  {% elif r.action == 'enriched' %}<span class="muted">· {{ r.payload.repos }} repos via {{ r.payload.source }}, {{ r.payload.model }}</span>
+  {% elif r.action == 'parsed' %}<span class="muted">· {{ r.payload.level }}, {{ (r.payload.stack or [])[:4]|join(', ') }}</span>
+  {% elif r.action == 'rejected' %}<span class="muted">· "{{ r.payload.reason }}"</span>
+  {% elif r.payload and r.payload.error %}<span class="flags">· {{ r.payload.error }}</span>{% endif %}
+  </div>
+{% else %}
+  <div class="muted">No activity yet. Seed roles with <code>python seed/seed.py</code>.</div>
+{% endfor %}
+</div>
